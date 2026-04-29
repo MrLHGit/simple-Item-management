@@ -1,0 +1,120 @@
+:root {
+  --primary-color: #007AFF;
+  --bg-color: #F2F2F7;
+  --card-bg: #FFFFFF;
+  --text-primary: #000000;
+  --text-secondary: #8E8E93;
+  --error-color: #FF3B30;
+  --success-color: #34C759;
+  --warning-color: #FF9500;
+  --font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  --radius: 12px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #000000;
+    --card-bg: #1C1C1E;
+    --text-primary: #FFFFFF;
+    --text-secondary: #8E8E93;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  width: 100%;
+  min-height: 100%;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.page-container {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  padding-bottom: calc(49px + var(--safe-bottom) + 16px);
+}
+
+.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--card-bg);
+  border-bottom: 0.5px solid rgba(0,0,0,0.1);
+}
+
+/* Vant dark mode overrides */
+@media (prefers-color-scheme: dark) {
+  .van-nav-bar {
+    background: var(--card-bg) !important;
+  }
+  .van-nav-bar__title {
+    color: var(--text-primary) !important;
+  }
+  .van-cell-group--inset {
+    background: var(--card-bg) !important;
+  }
+  .van-cell {
+    background: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+  }
+  .van-field__control {
+    color: var(--text-primary) !important;
+  }
+  .van-action-sheet {
+    background: #1C1C1E !important;
+  }
+  .van-action-sheet__item {
+    color: var(--text-primary) !important;
+  }
+  .van-popup {
+    background: var(--card-bg) !important;
+  }
+  .van-tabbar {
+    background: #1C1C1E !important;
+  }
+}
+
+/* Safe area padding */
+.safe-bottom {
+  padding-bottom: var(--safe-bottom);
+}
+
+/* Status colors */
+.status-active { color: #34C759; }
+.status-idle { color: #FF9500; }
+.status-sold { color: #8E8E93; }
+.status-discarded { color: #FF3B30; }
+
+/* Category colors */
+.cat-electronics { color: #007AFF; }
+.cat-clothing { color: #FF2D55; }
+.cat-beauty { color: #AF52DE; }
+.cat-food { color: #FF9500; }
+.cat-home { color: #34C759; }
+.cat-sports { color: #5AC8FA; }
+.cat-other { color: #8E8E93; }
+
+/* Swipe cell delete button */
+.van-swipe-cell__right {
+  display: flex;
+  align-items: center;
+}
